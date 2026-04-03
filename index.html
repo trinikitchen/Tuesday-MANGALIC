@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mangal Yantra Puja • Tuesday Fast Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500&display=swap');
+        
+        :root {
+            --tw-color-primary: #e67e22; /* Mangal orange */
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .mantra-text {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.8;
+        }
+
+        .checklist-item {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .checklist-item.checked {
+            background-color: #fefce8;
+            text-decoration: line-through;
+            opacity: 0.75;
+        }
+
+        .timer-display {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-orange-50 min-h-screen pb-12">
+    <!-- Header -->
+    <div class="bg-white border-b shadow-sm">
+        <div class="max-w-2xl mx-auto px-6 py-8 text-center">
+            <h1 class="heading-font text-3xl text-orange-800 tracking-tight">धर्माचार्य</h1>
+            <p class="text-xl text-orange-700 mt-1">Pt. Anand Maharaj</p>
+            <h2 class="heading-font text-2xl text-orange-600 mt-2">Harvadeo Mandir Inc.</h2>
+            <div class="text-sm text-gray-600 mt-4 space-y-1">
+                <p>114-04 Jamaica Avenue, Richmond Hill, NY 11418</p>
+                <p>Phone: 718-607-9674 • Email: <a href="mailto:dharmacharyajpc@gmail.com" class="text-orange-600 hover:underline">dharmacharyajpc@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-6 pt-8">
+        <!-- Title & Instructions -->
+        <div class="bg-white rounded-3xl shadow-sm p-8 mb-8">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-orange-500 text-white text-xs font-bold px-4 py-1 rounded-2xl">TUESDAY FAST</div>
+                <h1 class="text-3xl font-semibold text-orange-900">Start Fast on TUESDAYS</h1>
+            </div>
+            
+            <p class="text-orange-700 text-lg leading-relaxed mb-8">
+                Draw a triangle with <span class="font-semibold text-orange-900">Sindoor</span> on 
+                <span class="font-semibold text-red-600">MANGAL YANTRA</span> using a new plate (thali) and worship with:
+            </p>
+
+            <!-- Checklist -->
+            <div class="space-y-3" id="checklist">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="mt-6 flex items-center justify-between text-xs text-gray-500">
+                <button onclick="resetChecklist()" 
+                        class="flex items-center gap-1 hover:text-orange-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.058 11H1M12 3v2m0 16v2m9-9H15m-6 0a8 8 0 01-7.714-6.364M12 19.5a7.5 7.5 0 01-7.5-7.5" />
+                    </svg>
+                    RESET TODAY'S CHECKLIST
+                </button>
+                <p class="text-center text-orange-600 text-sm font-medium">Progress saved automatically • Tap to mark complete</p>
+            </div>
+        </div>
+
+        <!-- Mantra 1: Long Mantra + Timer + Counter -->
+        <div class="bg-white rounded-3xl shadow-sm p-8 mb-8">
+            <div class="flex justify-between items-baseline mb-6">
+                <div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-2xl bg-orange-100 text-orange-700 text-sm font-semibold">STEP 13</span>
+                    <h2 class="text-2xl font-semibold text-orange-900 mt-2">Chant the mantra below daily for <span class="text-red-600">21 times</span> for 108 consecutive days</h2>
+                </div>
+                <div class="text-right">
+                    <div id="streak" class="text-xs bg-amber-100 text-amber-700 px-3 py-1 rounded-2xl inline-flex items-center gap-1">
+                        <span class="font-mono">0</span> of 108 days completed
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mantra Text -->
+            <div class="mantra-text bg-orange-50 border border-orange-200 rounded-2xl p-6 text-orange-900 text-lg mb-8 leading-relaxed">
+                Raksha raksha jaganmatha devi mangala chandike<br>
+                Harike vipatham raaseh harsha mangala karike<br>
+                Harsha mangala dakshinya harsha mangala daayike<br>
+                Shubha mangalai dakshinya shubha mangale chandike<br>
+                Mangalam mangalar ho cha sarva mangala mangale<br>
+                Satham mangalathe devim sarvesham mangalalaye
+            </div>
+
+            <!-- Repetition Counter -->
+            <div class="flex items-center justify-between bg-white border border-orange-200 rounded-2xl p-5 mb-8">
+                <div class="flex items-center gap-4">
+                    <span class="text-sm font-medium text-gray-500">Today's repetitions</span>
+                    <div class="flex items-center bg-orange-50 rounded-3xl px-2 py-1">
+                        <button onclick="decrementReps()" class="w-8 h-8 flex items-center justify-center text-2xl text-orange-400 hover:text-orange-600">-</button>
+                        <div id="reps-display" class="font-mono text-4xl font-semibold w-16 text-center text-orange-900">0</div>
+                        <button onclick="incrementReps()" class="w-8 h-8 flex items-center justify-center text-2xl text-orange-400 hover:text-orange-600">+</button>
+                    </div>
+                    <span class="text-4xl font-light text-orange-300">/ 21</span>
+                </div>
+                <button onclick="completeDay()" 
+                        class="px-8 py-4 bg-orange-600 hover:bg-orange-700 transition-colors text-white font-medium rounded-3xl flex items-center gap-2">
+                    <span>Mark Day Complete</span>
+                    <span class="text-xl">→</span>
+                </button>
+            </div>
+
+            <!-- Timer for Long Mantra -->
+            <div class="border border-dashed border-orange-300 rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-orange-800">Session Timer • Long Mantra</h3>
+                    <span id="long-timer-status" class="text-xs px-3 py-1 rounded-full bg-green-100 text-green-700 font-medium">READY</span>
+                </div>
+                
+                <div id="long-timer-display" class="timer-display text-7xl font-mono font-semibold text-orange-900 text-center mb-6 tracking-widest">00:00</div>
+                
+                <div class="flex gap-3 justify-center">
+                    <button onclick="startLongTimer()" 
+                            class="flex-1 py-4 bg-orange-600 hover:bg-orange-700 text-white font-medium rounded-3xl transition-colors">
+                        START
+                    </button>
+                    <button onclick="pauseLongTimer()" 
+                            class="flex-1 py-4 bg-white border border-orange-300 hover:border-orange-400 font-medium rounded-3xl transition-colors">
+                        PAUSE
+                    </button>
+                    <button onclick="stopLongTimer()" 
+                            class="flex-1 py-4 bg-red-100 hover:bg-red-200 text-red-700 font-medium rounded-3xl transition-colors">
+                        STOP &amp; RESET
+                    </button>
+                </div>
+                <p class="text-center text-xs text-orange-400 mt-4">Use this timer while chanting 21 times</p>
+            </div>
+        </div>
+
+        <!-- Mantra 2: Short Mantra + 3-minute Timer -->
+        <div class="bg-white rounded-3xl shadow-sm p-8">
+            <h2 class="text-2xl font-semibold text-orange-900 mb-2">ALSO CHANT THE MANTRA BELOW FOR <span class="text-red-600">3 mins</span> every Day.</h2>
+            
+            <!-- Short Mantra -->
+            <div class="mantra-text bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center text-4xl text-amber-900 mb-8">
+                OM ANG. ANGAAR KAYA NAMAH.
+            </div>
+
+            <!-- 3-Min Timer -->
+            <div class="border border-dashed border-amber-300 rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-amber-800">3-Minute Timer • Short Mantra</h3>
+                    <span id="short-timer-status" class="text-xs px-3 py-1 rounded-full bg-green-100 text-green-700 font-medium">READY</span>
+                </div>
+                
+                <div id="short-timer-display" class="timer-display text-7xl font-mono font-semibold text-amber-900 text-center mb-6 tracking-widest">03:00</div>
+                
+                <div class="flex gap-3 justify-center">
+                    <button onclick="startShortTimer()" 
+                            class="flex-1 py-4 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-3xl transition-colors">
+                        START
+                    </button>
+                    <button onclick="pauseShortTimer()" 
+                            class="flex-1 py-4 bg-white border border-amber-300 hover:border-amber-400 font-medium rounded-3xl transition-colors">
+                        PAUSE
+                    </button>
+                    <button onclick="resetShortTimer()" 
+                            class="flex-1 py-4 bg-red-100 hover:bg-red-200 text-red-700 font-medium rounded-3xl transition-colors">
+                        STOP &amp; RESET
+                    </button>
+                </div>
+                <p class="text-center text-xs text-amber-400 mt-4">Chant continuously for 3 minutes</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-12 text-xs text-gray-400 flex flex-col items-center gap-1">
+            <p>Made with devotion for your Mangal Tuesday fast</p>
+            <p class="flex items-center gap-1">
+                Save this page as <span class="font-mono bg-gray-100 px-2 py-px rounded">index.html</span> 
+                and upload to a GitHub repository → Enable GitHub Pages
+            </p>
+            <a href="https://github.com/new" target="_blank" 
+               class="text-orange-500 hover:text-orange-600 flex items-center gap-1 mt-3 text-sm font-medium">
+                Create GitHub repo now 
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script initialization
+        function initTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {}
+                }
+            }
+        }
+
+        // Checklist data
+        const checklistItems = [
+            { id: 1, text: "Water" },
+            { id: 2, text: "Milk" },
+            { id: 3, text: "Water" },
+            { id: 4, text: "Cotton" },
+            { id: 5, text: "Chandan" },
+            { id: 6, text: "Hardi" },
+            { id: 7, text: "Sindoor" },
+            { id: 8, text: "flowers" },
+            { id: 9, text: "Agarbati" },
+            { id: 10, text: "Artee" },
+            { id: 11, text: "Offer a red fruit" },
+            { id: 12, text: "Offer a coin [keep them in a safe place for use after]" }
+        ]
+
+        // Render checklist
+        function renderChecklist() {
+            const container = document.getElementById('checklist')
+            container.innerHTML = `
+                <div class="grid grid-cols-1 gap-3">
+                    ${checklistItems.map(item => {
+                        const saved = localStorage.getItem(`puja_check_${item.id}`) === 'true'
+                        return `
+                            <label onclick="toggleCheck(${item.id}, this)" 
+                                   class="checklist-item flex items-center gap-4 px-5 py-4 bg-white border border-orange-100 hover:border-orange-200 rounded-2xl cursor-pointer ${saved ? 'checked' : ''}">
+                                <input type="checkbox" ${saved ? 'checked' : ''} class="w-5 h-5 accent-orange-500 cursor-pointer">
+                                <span class="flex-1 text-orange-900 font-medium">${item.id.toString().padStart(2, '0')}- ${item.text}</span>
+                            </label>
+                        `
+                    }).join('')}
+                </div>
+            `
+        }
+
+        // Toggle checklist item
+        function toggleCheck(id, labelEl) {
+            const isChecked = localStorage.getItem(`puja_check_${id}`) === 'true'
+            localStorage.setItem(`puja_check_${id}`, !isChecked)
+            labelEl.classList.toggle('checked')
+            // Re-render to update checkbox state
+            renderChecklist()
+        }
+
+        // Reset entire checklist
+        function resetChecklist() {
+            if (confirm('Reset today’s checklist? This cannot be undone.')) {
+                checklistItems.forEach(item => {
+                    localStorage.removeItem(`puja_check_${item.id}`)
+                })
+                renderChecklist()
+            }
+        }
+
+        // Long mantra repetition counter
+        let repsToday = parseInt(localStorage.getItem('reps_today') || '0')
+        let daysCompleted = parseInt(localStorage.getItem('days_completed') || '0')
+
+        function updateRepsUI() {
+            document.getElementById('reps-display').textContent = repsToday
+            document.getElementById('streak').innerHTML = `
+                <span class="font-mono">${daysCompleted}</span> of 108 days completed
+            `
+        }
+
+        function incrementReps() {
+            if (repsToday < 21) {
+                repsToday++
+                localStorage.setItem('reps_today', repsToday)
+                updateRepsUI()
+            }
+        }
+
+        function decrementReps() {
+            if (repsToday > 0) {
+                repsToday--
+                localStorage.setItem('reps_today', repsToday)
+                updateRepsUI()
+            }
+        }
+
+        function completeDay() {
+            if (repsToday >= 21) {
+                daysCompleted++
+                localStorage.setItem('days_completed', daysCompleted)
+                // Reset reps for next day
+                repsToday = 0
+                localStorage.setItem('reps_today', '0')
+                updateRepsUI()
+                alert('🎉 Day completed! 108-day journey continues. Jai Mangal!')
+                // Optional: reset checklist too
+                if (confirm('Reset checklist for tomorrow?')) resetChecklist()
+            } else {
+                alert('Please chant all 21 repetitions first!')
+            }
+        }
+
+        // Long mantra stopwatch timer
+        let longTimerInterval = null
+        let longSeconds = 0
+        let longIsRunning = false
+
+        function updateLongTimerDisplay() {
+            const min = String(Math.floor(longSeconds / 60)).padStart(2, '0')
+            const sec = String(longSeconds % 60).padStart(2, '0')
+            document.getElementById('long-timer-display').textContent = `${min}:${sec}`
+        }
+
+        function startLongTimer() {
+            if (longIsRunning) return
+            longIsRunning = true
+            document.getElementById('long-timer-status').textContent = 'RUNNING'
+            document.getElementById('long-timer-status').className = 'text-xs px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium'
+            
+            longTimerInterval = setInterval(() => {
+                longSeconds++
+                updateLongTimerDisplay()
+            }, 1000)
+        }
+
+        function pauseLongTimer() {
+            clearInterval(longTimerInterval)
+            longIsRunning = false
+            document.getElementById('long-timer-status').textContent = 'PAUSED'
+            document.getElementById('long-timer-status').className = 'text-xs px-3 py-1 rounded-full bg-amber-100 text-amber-700 font-medium'
+        }
+
+        function stopLongTimer() {
+            clearInterval(longTimerInterval)
+            longSeconds = 0
+            longIsRunning = false
+            updateLongTimerDisplay()
+            document.getElementById('long-timer-status').textContent = 'READY'
+            document.getElementById('long-timer-status').className = 'text-xs px-3 py-1 rounded-full bg-green-100 text-green-700 font-medium'
+        }
+
+        // Short mantra 3-minute countdown timer
+        let shortTimerInterval = null
+        let shortTimeLeft = 180 // 3 minutes in seconds
+        let shortIsRunning = false
+
+        function updateShortTimerDisplay() {
+            const min = String(Math.floor(shortTimeLeft / 60)).padStart(2, '0')
+            const sec = String(shortTimeLeft % 60).padStart(2, '0')
+            document.getElementById('short-timer-display').textContent = `${min}:${sec}`
+            
+            if (shortTimeLeft <= 30) {
+                document.getElementById('short-timer-display').classList.add('text-red-500')
+            } else {
+                document.getElementById('short-timer-display').classList.remove('text-red-500')
+            }
+        }
+
+        function startShortTimer() {
+            if (shortIsRunning) return
+            shortIsRunning = true
+            document.getElementById('short-timer-status').textContent = 'RUNNING'
+            document.getElementById('short-timer-status').className = 'text-xs px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium'
+            
+            shortTimerInterval = setInterval(() => {
+                if (shortTimeLeft > 0) {
+                    shortTimeLeft--
+                    updateShortTimerDisplay()
+                } else {
+                    clearInterval(shortTimerInterval)
+                    shortIsRunning = false
+                    document.getElementById('short-timer-status').textContent = 'COMPLETE'
+                    document.getElementById('short-timer-status').className = 'text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-700 font-medium'
+                    new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3').play().catch(() => {}) // gentle bell sound (public domain placeholder)
+                    alert('🙏 3 minutes complete! Jai Mangal Dev!')
+                }
+            }, 1000)
+        }
+
+        function pauseShortTimer() {
+            clearInterval(shortTimerInterval)
+            shortIsRunning = false
+            document.getElementById('short-timer-status').textContent = 'PAUSED'
+            document.getElementById('short-timer-status').className = 'text-xs px-3 py-1 rounded-full bg-amber-100 text-amber-700 font-medium'
+        }
+
+        function resetShortTimer() {
+            clearInterval(shortTimerInterval)
+            shortTimeLeft = 180
+            shortIsRunning = false
+            updateShortTimerDisplay()
+            document.getElementById('short-timer-status').textContent = 'READY'
+            document.getElementById('short-timer-status').className = 'text-xs px-3 py-1 rounded-full bg-green-100 text-green-700 font-medium'
+        }
+
+        // Auto-save reps & days on page unload
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem('reps_today', repsToday)
+        })
+
+        // Initialize everything
+        function initializePage() {
+            initTailwind()
+            renderChecklist()
+            updateRepsUI()
+            updateLongTimerDisplay()
+            updateShortTimerDisplay()
+            
+            console.log('%c✅ Mangal Yantra Puja tracker ready! Copy this entire file into index.html for GitHub Pages.', 'color:#e67e22; font-family:monospace')
+        }
+
+        // Boot the app
+        window.onload = initializePage
+    </script>
+</body>
+</html>
+```​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​
